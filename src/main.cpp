@@ -949,6 +949,11 @@ void setup() {
   }
 
   auto cfg = M5.config();
+  // StickS3 has no GPIO strap that M5GFX/M5Unified can probe to tell it
+  // apart from other ESP32-S3 boards, so autodetect falls through to
+  // fallback_board (board_M5AtomS3Lite on S3 targets, which has no LCD).
+  // Force it explicitly so Display/PMIC/button init use the right pin map.
+  cfg.fallback_board = m5::board_t::board_M5StickS3;
   M5.begin(cfg);
   M5.Display.setRotation(0);
   M5.Speaker.begin();
